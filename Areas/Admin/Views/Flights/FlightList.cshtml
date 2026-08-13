@@ -1,0 +1,313 @@
+﻿
+@{
+    Layout = "~/Areas/Admin/Views/Layout/AdminLayout.cshtml";
+}
+<main class="main-content" id="main-content">
+
+    <!-- Page Header -->
+
+    <div class="page-header">
+
+        <div class="page-title-group">
+
+            <div class="page-breadcrumb">
+
+                <i class="bi bi-grid-1x2-fill"></i>
+
+                <span>Dashboard</span>
+
+                <i class="bi bi-chevron-right sep"></i>
+
+                <span style="color:var(--accent);">
+                    Flights Management
+                </span>
+
+            </div>
+
+            <h1 class="page-title">
+                Flights Management
+            </h1>
+
+            <p class="page-desc">
+                View, edit, or add new flights to the system.
+            </p>
+
+        </div>
+
+        <button class="btn-add"
+                onclick="openModal()">
+
+            <i class="bi bi-plus-lg"></i>
+
+            <span>
+                Add New Flight
+            </span>
+
+        </button>
+
+    </div>
+
+
+    <!-- STAT CARDS -->
+
+    <div class="stats-row">
+
+        <div class="stat-card">
+
+            <div class="stat-icon blue">
+                <i class="bi bi-airplane-fill"></i>
+            </div>
+
+            <div class="stat-body">
+
+                <div class="stat-value">
+                    248
+                </div>
+
+                <div class="stat-label">
+                    Total Flights
+                </div>
+
+                <div class="stat-change up">
+                    <i class="bi bi-arrow-up-short"></i>
+                    +12 this week
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon green">
+                <i class="bi bi-check-circle-fill"></i>
+            </div>
+
+            <div class="stat-body">
+
+                <div class="stat-value">
+                    192
+                </div>
+
+                <div class="stat-label">
+                    Completed
+                </div>
+
+                <div class="stat-change up">
+                    <i class="bi bi-arrow-up-short"></i>
+                    77% rate
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon orange">
+                <i class="bi bi-clock-fill"></i>
+            </div>
+
+            <div class="stat-body">
+
+                <div class="stat-value">
+                    31
+                </div>
+
+                <div class="stat-label">
+                    Delayed
+                </div>
+
+                <div class="stat-change down">
+                    <i class="bi bi-arrow-up-short"></i>
+                    +3 yesterday
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon red">
+                <i class="bi bi-x-circle-fill"></i>
+            </div>
+
+            <div class="stat-body">
+
+                <div class="stat-value">
+                    14
+                </div>
+
+                <div class="stat-label">
+                    Cancelled
+                </div>
+
+                <div class="stat-change up">
+                    <i class="bi bi-arrow-down-short"></i>
+                    -2 last month
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- TABLE CARD -->
+
+    <div class="table-card">
+
+        <div class="table-card-header">
+
+            <div class="tbl-search">
+
+                <i class="bi bi-search si"></i>
+
+                <input type="text"
+                       id="searchInput"
+                       placeholder="Search by flight number, city or status…"
+                       oninput="filterTable()" />
+
+            </div>
+
+
+            <select class="filter-select"
+                    id="statusFilter"
+                    onchange="filterTable()">
+
+                <option value="">
+                    All Statuses
+                </option>
+
+                <option value="Boarding">
+                    Boarding
+                </option>
+
+                <option value="Scheduled">
+                    Scheduled
+                </option>
+
+                <option value="Delayed">
+                    Delayed
+                </option>
+
+                <option value="Cancelled">
+                    Cancelled
+                </option>
+
+            </select>
+
+
+            <select class="filter-select"
+                    id="cityFilter"
+                    onchange="filterTable()">
+
+                <option value="">
+                    All Cities
+                </option>
+
+                <option value="Istanbul">
+                    Istanbul
+                </option>
+
+                <option value="Paris">
+                    Paris
+                </option>
+
+                <option value="Rome">
+                    Rome
+                </option>
+
+                <option value="London">
+                    London
+                </option>
+
+                <option value="Berlin">
+                    Berlin
+                </option>
+
+                <option value="Amsterdam">
+                    Amsterdam
+                </option>
+
+                <option value="Madrid">
+                    Madrid
+                </option>
+
+                <option value="Frankfurt">
+                    Frankfurt
+                </option>
+
+            </select>
+
+
+            <span class="tbl-count"
+                  id="rowCount">
+                10 flights shown
+            </span>
+
+        </div>
+
+
+        <!-- TABLE -->
+
+        <div style="overflow-x:auto;">
+
+            <table class="flights-table"
+                   id="flightsTable">
+
+                <thead>
+
+                    <tr>
+
+                        <th>FLIGHT NO.</th>
+
+                        <th>ROUTE</th>
+
+                        <th>DEPARTURE</th>
+
+                        <th>ARRIVAL</th>
+
+                        <th>AIRCRAFT MODEL</th>
+
+                        <th>GATE</th>
+
+                        <th>STATUS</th>
+
+                        <th>ACTIONS</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="tableBody">
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- FOOTER -->
+
+        <div class="table-card-footer">
+
+            <span class="footer-info"
+                  id="footerInfo">
+                1–10 / 10 flights
+            </span>
+
+            <ul class="pagination-list"
+                id="paginationList">
+            </ul>
+
+        </div>
+
+    </div>
+
+</main>

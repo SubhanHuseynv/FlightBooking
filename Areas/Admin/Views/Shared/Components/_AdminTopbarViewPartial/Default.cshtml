@@ -1,0 +1,180 @@
+﻿
+<header class="topbar" id="topbar">
+
+    <div class="topbar-search">
+
+        <i class="bi bi-search search-icon"></i>
+
+        <input type="text"
+               placeholder="Search flights, passengers, bookings…" />
+
+    </div>
+
+    <div class="topbar-spacer"></div>
+
+
+    <!-- Notifications -->
+
+    <div class="dd-wrapper">
+
+        <button class="tb-icon-btn"
+                onclick="toggleDD('notif-dd')">
+
+            <i class="bi bi-bell-fill"></i>
+
+            <span class="tb-badge count">4</span>
+
+        </button>
+
+        <div class="dropdown-menu-custom"
+             id="notif-dd">
+
+            <div style="padding:8px 12px 6px;font-size:11px;font-weight:700;color:var(--gray-500);letter-spacing:.6px;text-transform:uppercase;">
+                Notifications
+            </div>
+
+            <a href="#" onclick="return false;">
+                <i class="bi bi-exclamation-triangle-fill"
+                   style="color:#F59E0B;"></i>
+                TK330 delayed – 45 min
+            </a>
+
+            <a href="#" onclick="return false;">
+                <i class="bi bi-x-circle-fill"
+                   style="color:#EF4444;"></i>
+                TK450 has been cancelled
+            </a>
+
+            <a href="#" onclick="return false;">
+                <i class="bi bi-person-check-fill"
+                   style="color:#10B981;"></i>
+                38 new bookings
+            </a>
+
+            <a href="#" onclick="return false;">
+                <i class="bi bi-airplane-fill"
+                   style="color:var(--accent);"></i>
+                Boarding started for TK102
+            </a>
+
+            <div class="divider"></div>
+
+            <a href="#"
+               onclick="return false;"
+               style="justify-content:center;color:var(--accent);font-weight:600;">
+                View All
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- Messages -->
+
+    <div class="dd-wrapper">
+
+        <button class="tb-icon-btn"
+                onclick="toggleDD('msg-dd')">
+
+            <i class="bi bi-chat-fill"></i>
+
+            <span class="tb-badge"></span>
+
+        </button>
+
+        <div class="dropdown-menu-custom"
+             id="msg-dd">
+
+            <div style="padding:8px 12px 6px;font-size:11px;font-weight:700;color:var(--gray-500);letter-spacing:.6px;text-transform:uppercase;">
+                Messages
+            </div>
+
+            <a href="#" onclick="return false;">
+                <i class="bi bi-person-fill"
+                   style="color:var(--accent);"></i>
+                Message from operations team
+            </a>
+
+            <a href="#" onclick="return false;">
+                <i class="bi bi-headset"
+                   style="color:#10B981;"></i>
+                Support request #1024
+            </a>
+
+            <div class="divider"></div>
+
+            <a href="#"
+               onclick="return false;"
+               style="justify-content:center;color:var(--accent);font-weight:600;">
+                View All Messages
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- User -->
+
+    <div class="dd-wrapper">
+
+        <button class="user-pill"
+                onclick="toggleDD('user-dd')">
+
+            <div class="user-avatar">
+                AK
+            </div>
+
+            <div class="user-info">
+
+                <span class="user-name">
+                    Ahmet Kaya
+                </span>
+
+                <span class="user-role">
+                    Super Admin
+                </span>
+
+            </div>
+
+            <i class="bi bi-chevron-down"
+               style="font-size:11px;color:var(--gray-500);margin-left:4px;">
+            </i>
+
+        </button>
+
+        <div class="dropdown-menu-custom"
+             id="user-dd">
+
+            <a href="#" onclick="return false;">
+                <i class="bi bi-person-fill"></i>
+                My Profile
+            </a>
+
+            <a href="#" onclick="return false;">
+                <i class="bi bi-shield-lock-fill"></i>
+                Security
+            </a>
+
+            <a href="#" onclick="return false;">
+                <i class="bi bi-gear-fill"></i>
+                Settings
+            </a>
+
+            <div class="divider"></div>
+
+            <a href="#"
+               onclick="return false;"
+               class="danger">
+
+                <i class="bi bi-box-arrow-right"></i>
+                Logout
+
+            </a>
+
+        </div>
+
+    </div>
+
+</header>
